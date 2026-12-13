@@ -2,8 +2,8 @@
   "name": "egatari-live",
   "version": "0.1.0",
   "private": true,
-  "description": "Egatari Live: live Q&A and polls inside a distributed Egatari lesson (Cloudflare Workers + Durable Objects)",
-  "license": "MIT",
+  "description": "Egatari Live: live Q&A and polls inside a distributed Egatari file (Cloudflare Workers + Durable Objects)",
+  "license": "AGPL-3.0-only",
   "type": "module",
   "scripts": {
     "dev": "wrangler dev",
