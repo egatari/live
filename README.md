@@ -149,11 +149,11 @@ Cloudflare Workers の上で、1 ライブに 1 つの Durable Object を使い�
 ### v1 のライブの大きさと悪用の対策
 
 - v1 のライブは 1 クラス分です（文字の Q&A と投票、40 人ほど、2 時間まで）。上限は少し余裕を持たせて、同時 60 人・延べ 200 人・ライブの時間 3 時間・質問 400 件。もっと大きなライブは `room_too_large`・`window_too_long` で断ります。v1 にはアカウントがなく、**大きなライブには、のちにホストの軽いサインインが要ります。**
-- ライブを作るには Cloudflare Turnstile の確認が要り（秘密の鍵は Worker の secret `TURNSTILE_SECRET`、サイトキーは `wrangler.toml` の `TURNSTILE_SITEKEY`）、送り手ごとに 1 分 5 ライブまでです（Workers の Rate Limiting。手元の試験でも動くのでこれを選んだ）。Cloudflare の rate limiting のルールも重ねて使うことを勧めます。
+- ライブを作るには Cloudflare Turnstile の確認が要り（秘密の鍵は Worker の secret `TURNSTILE_SECRET`、サイトキーは `wrangler.toml` の `TURNSTILE_SITEKEY`）、送り手ごとに 1 分 5 ライブまでです（Workers の Rate Limiting。手元のテストでも動くのでこれを選んだ）。Cloudflare の rate limiting のルールも重ねて使うことを勧めます。
 
 ### 開発とデプロイ
 
-`npm ci` のあと `npm test` で、手元だけで試験が通ります（Miniflare / workerd）。デプロイは Studio との通しの試験が通った後に手で行います（上の英語の「Deploy」の手順）。Cloudflare のダッシュボードで Turnstile のウィジェットを作り（ホスト名 live.egatari.org、試すなら localhost も）、秘密の鍵は `npx wrangler secret put TURNSTILE_SECRET` で入れます（会話のできるターミナルで）。本番の設定は `wrangler.production.toml`（`routes` の custom domain・`PUBLIC_ORIGIN`・サイトキー入り。`wrangler.toml` は開発と試験用のまま）で、`CLOUDFLARE_ACCOUNT_ID=<アカウントの ID> npx wrangler deploy -c wrangler.production.toml` とすると、DNS の記録と証明書は自動で作られます。アカウントの ID はリポジトリに入れません。
+`npm ci` のあと `npm test` で、手元だけでテストが通ります（Miniflare / workerd）。デプロイは Studio との通しのテストが通った後に手で行います（上の英語の「Deploy」の手順）。Cloudflare のダッシュボードで Turnstile のウィジェットを作り（ホスト名 live.egatari.org、試すなら localhost も）、秘密の鍵は `npx wrangler secret put TURNSTILE_SECRET` で入れます（会話のできるターミナルで）。本番の設定は `wrangler.production.toml`（`routes` の custom domain・`PUBLIC_ORIGIN`・サイトキー入り。`wrangler.toml` は開発とテスト用のまま）で、`CLOUDFLARE_ACCOUNT_ID=<アカウントの ID> npx wrangler deploy -c wrangler.production.toml` とすると、DNS の記録と証明書は自動で作られます。アカウントの ID はリポジトリに入れません。
 
 **参加者の接続の変更（2026-11）。** 参加コードと端末の id を、接続のアドレス（`/ws?room=&key=&pid=`）でなく、つないだ後の最初のメッセージ `join` で送るようにしました（プロキシやサーバーの記録に残らないように。PROTOCOL.md §3）。配った Egatari ファイルは古いプレーヤーのままなので、しばらくは両方の形を受け付けます。順番は、(1) このサーバーを先にデプロイする、(2) その後で Egatari Studio v0.6.6 を出す、(3) 前の形（`Room.joinByQuery`）を消すのは、(2) から 181 日より後（ライブは作ってから 180 日先まで始められるため）。消してよいのは 2027-05-08 以降（Studio v0.6.6 は 2026-11-08 に出た）。くわしくは英語の「Deploy」の節。
 

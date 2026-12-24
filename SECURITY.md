@@ -26,5 +26,5 @@ Please report security issues privately through GitHub's **Report a vulnerabilit
 Egatari Live は live.egatari.org を動かすサービスです。ライブの参加者は、配られた Egatari ファイルの中から質問・投票の答え・「わからない」の印を送り、ホストはホストのページでそれを読みます。保存するもの・期間・見える人は README の「プライバシー」、ライブの大きさと作成の制限は「v1 のライブの大きさと悪用の対策」、通信の約束は [PROTOCOL.md](PROTOCOL.md) にあります。
 
 - **対象のバージョン**：live.egatari.org で動いているもの（このリポジトリの `main`）だけを直します。プレーヤーは配られた Egatari ファイルの一部なので、その問題は [Egatari Studio](https://github.com/egatari/egatari-studio/security) へ。
-- **対象**：ホスト用リンクなしで他のライブの設定・質問・投票・結果を読む・変える、参加コードなしで参加する、全員に表示していない名前・参加者の id・質問を知る、README が保存しないと書いているもの（IP アドレス・ブラウザの情報・視聴の位置や時間）が保存・記録される、ライブの作成の確認（Turnstile）や回数の上限を回避する、ホストや参加のページでコードを動かす・外のものを読み込ませる。live.egatari.org への負荷の試験やサービス妨害の試みはしないでください。
+- **対象**：ホスト用リンクなしで他のライブの設定・質問・投票・結果を読む・変える、参加コードなしで参加する、全員に表示していない名前・参加者の id・質問を知る、README が保存しないと書いているもの（IP アドレス・ブラウザの情報・視聴の位置や時間）が保存・記録される、ライブの作成の確認（Turnstile）や回数の上限を回避する、ホストや参加のページでコードを動かす・外のものを読み込ませる。live.egatari.org への負荷テストやサービス妨害の試みはしないでください。
 - **報告**：公開の Issue ではなく、<https://github.com/egatari/live> の Security → Advisories の **Report a vulnerability** から非公開で報告してください。したこと・見えたこと・影響を書き、他の人のデータは含めないでください。2 週間以内に返事をします。報奨金はありません。
